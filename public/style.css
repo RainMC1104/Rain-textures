@@ -2708,3 +2708,192 @@ main {
         padding-top: 62px;
     }
 }
+
+
+/* ==========================================================
+   控えめ化:装飾の除去と字組の調整(配色は変更しない)
+   ========================================================== */
+
+html { scroll-behavior: auto; }
+
+/* 見出し・ロゴ:字重 500、字間は正の値のみ */
+.logo,
+.footer-logo,
+.texture-name,
+.post-container h2,
+.modal-card h2,
+.texture-detail-name,
+.terms-title,
+.no-results strong {
+    font-weight: 500;
+    letter-spacing: .06em;
+}
+
+.logo,
+.footer-logo { letter-spacing: .1em; }
+
+/* ナビ・ボタン・小見出し:太字をやめ、字間を .06〜.15em に統一 */
+.nav button,
+.header-youtube,
+.hero-button,
+.submit-button,
+.texture-download-button,
+.download-button,
+.page-button,
+.terms-button,
+.texture-edit-button,
+.texture-delete-button,
+.form-group label,
+.terms-section h3,
+.texture-version,
+.pagination span {
+    font-weight: 500;
+    letter-spacing: .08em;
+}
+
+/* 補足文:11〜13px、行間 2.0 */
+.texture-description {
+    font-size: 12px;
+    line-height: 2;
+    min-height: 72px;
+}
+
+.texture-detail-description,
+.post-description,
+.terms-section p {
+    line-height: 2;
+}
+
+.modal-text {
+    font-size: 12px;
+    line-height: 2;
+}
+
+.texture-version,
+.texture-download-count,
+.download-button,
+.page-button,
+.terms-button,
+.texture-edit-button,
+.texture-delete-button,
+footer p,
+footer .copyright {
+    font-size: 11px;
+}
+
+footer p { line-height: 2; }
+
+.texture-version { padding: 0; }
+
+/* カード:影・登場アニメーション・大きな角丸を外す */
+.texture-card {
+    border-radius: 4px;
+    box-shadow: none;
+    animation: none;
+}
+
+.texture-card:hover { box-shadow: none; }
+
+/* ダイアログ:拡大・スライド演出を外し、影は薄く */
+.modal-card {
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transform: none;
+    transition: none;
+}
+
+.logo-avatar {
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+/* ボタン:青の半透明塗りをやめ、罫線のみ。ホバーで罫線と文字をアクセント色に */
+.download-button,
+.texture-edit-button,
+.texture-delete-button,
+.texture-detail-box .texture-download-button {
+    border: 1px solid var(--rain-line);
+    background: transparent;
+    color: var(--rain-text);
+}
+
+.download-button:hover,
+.texture-edit-button:hover,
+.texture-detail-box .texture-download-button:hover {
+    border-color: var(--rain-blue);
+    background: transparent;
+    color: var(--rain-blue);
+}
+
+.texture-delete-button:hover {
+    border-color: #ff6078;
+    background: transparent;
+    color: #ff6078;
+}
+
+/* 空表示:破線の枠を外す */
+.no-results {
+    border: none;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.no-results strong { font-size: 15px; }
+
+
+/* フッター:利用規約・プライバシーポリシーのリンクのみ */
+footer { padding: 20px; }
+
+footer .footer-links { margin: 0; }
+
+
+/* アイコンの縁取りを削除(丸のまま) */
+.logo-avatar {
+    border: none;
+    border-radius: 50%;
+}
+
+/* ヘッダー内の検索バー */
+.header-brand { flex: 0 0 auto; }
+
+.nav { min-width: 0; }
+
+.nav .search-box {
+    width: 220px;
+    height: 36px;
+}
+
+.nav .search-box input { padding: 0 12px; }
+
+.nav .search-box button {
+    width: 36px;
+    padding: 0;
+}
+
+/* PC:LOG IN を画面右端に接する位置へ */
+@media (min-width: 601px) {
+    .header { padding-right: 0; }
+}
+
+/* 縦画面:ロゴと LOG IN の間いっぱいに検索バー */
+@media (max-width: 600px) {
+    .nav {
+        flex: 1 1 auto;
+        margin-left: 10px;
+    }
+
+    .nav .search-box {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        height: 32px;
+    }
+
+    .nav .search-box button { width: 32px; }
+}
+
+/* フッターのリンク(YOUTUBE はリンク要素) */
+.footer-links a.terms-button {
+    display: inline-block;
+    text-decoration: none;
+}

@@ -42,27 +42,35 @@
         RAIN<span>TEXTURE</span>
     </button>
 
-
-    <a
-        class="header-youtube"
-        href="https://www.youtube.com/@Rain-Hive-z2s"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
-        YOUTUBE
-    </a>
-
 </div>
 
 
         <nav class="nav">
 
-            <button
-                id="searchButton"
-                type="button"
-            >
-                SEARCH
-            </button>
+<div class="search-box">
+
+                    <input
+                        id="searchInput"
+                        type="text"
+                        aria-label="テクスチャを検索"
+                        placeholder=""
+                        autocomplete="off"
+                    >
+
+
+                    <button
+                        id="searchSubmit"
+                        type="button"
+                        aria-label="検索"
+                    >
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none">
+                            <circle cx="10.8" cy="10.8" r="6.6" stroke="currentColor" stroke-width="1.8" />
+                            <path d="m16 16 4.1 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+                        </svg>
+                    </button>
+
+                </div>
+
 
 
             <button
@@ -113,33 +121,6 @@
             id="textureSection"
         >
 
-            <div class="section-header">
-                <div class="search-box">
-
-                    <input
-                        id="searchInput"
-                        type="text"
-                        aria-label="テクスチャを検索"
-                        placeholder=""
-                        autocomplete="off"
-                    >
-
-
-                    <button
-                        id="searchSubmit"
-                        type="button"
-                        aria-label="検索"
-                    >
-                        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none">
-                            <circle cx="10.8" cy="10.8" r="6.6" stroke="currentColor" stroke-width="1.8" />
-                            <path d="m16 16 4.1 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
-                        </svg>
-                    </button>
-
-                </div>
-
-            </div>
-
 
 
             <div
@@ -159,7 +140,7 @@
                     id="previousPage"
                     type="button"
                 >
-                    ← PREVIOUS
+                    PREVIOUS
                 </button>
 
 
@@ -173,7 +154,7 @@
                     id="nextPage"
                     type="button"
                 >
-                    NEXT →
+                    NEXT
                 </button>
 
             </div>
@@ -191,13 +172,9 @@
 
             <div class="post-container">
 
-                <div class="section-label">
-                    CREATE
-                </div>
-
 
                 <h2>
-                    Post Texture
+                    テクスチャを投稿
                 </h2>
 
 
@@ -313,7 +290,7 @@
                         class="submit-button"
                         type="submit"
                     >
-                        POST TEXTURE
+                        投稿する
                     </button>
 
 
@@ -345,11 +322,6 @@
             >
                 ×
             </button>
-
-
-            <div class="modal-label">
-                TEXTURE DETAILS
-            </div>
 
             <img
                 id="detailImage"
@@ -395,7 +367,7 @@
                 class="texture-download-button"
                 type="button"
             >
-                DOWNLOAD
+                ダウンロード
             </button>
 
 
@@ -425,14 +397,8 @@
 
 
 
-            <div class="modal-label">
-                ADMIN LOGIN
-            </div>
-
-
-
             <h2>
-                ADMIN
+                管理者ログイン
             </h2>
 
 
@@ -486,7 +452,7 @@
                     class="submit-button"
                     type="submit"
                 >
-                    LOGIN
+                    ログイン
                 </button>
 
 
@@ -525,11 +491,6 @@
             >
                 ×
             </button>
-
-
-            <div class="modal-label">
-                TERMS OF SERVICE
-            </div>
 
             <h2 class="terms-title">
                 利用規約
@@ -600,11 +561,6 @@
                 ×
             </button>
 
-
-            <div class="modal-label">
-                PRIVACY POLICY
-            </div>
-
             <h2 class="terms-title">
                 プライバシーポリシー
             </h2>
@@ -652,19 +608,18 @@
 
 <footer>
 
-    <div class="footer-logo">
-        RAIN<span>TEXTURE</span>
-    </div>
-
-
-    <p>
-        Minecraft Texture Collection
-    </p>
-
-
     <div class="footer-links">
 
-        <button
+        <a
+            class="terms-button"
+            href="https://www.youtube.com/@Rain-Hive-z2s"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            YOUTUBE
+        </a>
+
+<button
             class="terms-button"
             id="termsButton"
             type="button"
@@ -682,16 +637,6 @@
         </button>
 
     </div>
-
-
-    <p>
-        お問い合わせ：Discord DM ／ r23032167@gmail.com
-    </p>
-
-
-    <p class="copyright">
-        © 2026 Rain Texture
-    </p>
 
 </footer>
 

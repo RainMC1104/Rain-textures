@@ -520,7 +520,7 @@ async function loadTextures() {
         <div class="no-results">
 
             <strong>
-                Loading textures...
+                読み込み中
             </strong>
 
             <span>
@@ -790,7 +790,7 @@ function renderTextures() {
                         Ver. ${escapeHTML(texture.version)}
                     </span>
                     <span class="texture-download-count" aria-label="ダウンロード数">
-                        <span aria-hidden="true">↓</span> ${Number(downloadCounts[String(texture.id)] || 0).toLocaleString("ja-JP")} ダウンロード
+                        ${Number(downloadCounts[String(texture.id)] || 0).toLocaleString("ja-JP")} ダウンロード
                     </span>
 
 
@@ -2255,7 +2255,7 @@ if (
                     true;
 
                 submitButton.textContent =
-                    "UPLOADING...";
+                    "アップロード中...";
 
             }
 
@@ -2478,7 +2478,7 @@ if (
                         false;
 
                     submitButton.textContent =
-                        "POST TEXTURE";
+                        "投稿する";
 
                 }
 
@@ -2704,7 +2704,7 @@ async function performDownload(
 
 
         button.textContent =
-            "PREPARING DOWNLOAD...";
+            "準備中...";
 
     }
 
@@ -2736,7 +2736,7 @@ async function performDownload(
         ) {
 
             button.textContent =
-                "DOWNLOAD AGAIN";
+                "もう一度ダウンロード";
 
         }
 
@@ -2881,11 +2881,6 @@ function createEditModal() {
             >
                 ×
             </button>
-
-
-            <div class="modal-label">
-                ADMIN EDIT
-            </div>
 
 
             <h2>
@@ -3235,7 +3230,7 @@ async function submitEditTexture(
 
 
     submitButton.textContent =
-        "SAVING...";
+        "保存中...";
 
 
     message.textContent =
@@ -3626,7 +3621,7 @@ async function submitEditTexture(
             false;
 
         submitButton.textContent =
-            "SAVE CHANGES";
+            "変更を保存";
 
     }
 
