@@ -2676,7 +2676,8 @@ footer p { line-height: 2; }
     flex-direction: column;
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28), 0 14px 28px rgba(0, 0, 0, 0.38);
-    transition: transform 220ms ease-out, box-shadow 220ms ease-out, border-color 220ms ease-out;
+    transition: transform 300ms cubic-bezier(0.2, 0.75, 0.25, 1),
+        box-shadow 280ms ease, border-color 280ms ease, background-color 280ms ease;
     animation: none;
 }
 
@@ -2686,16 +2687,23 @@ footer p { line-height: 2; }
     }
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) and (any-pointer: fine) {
     .texture-card:hover {
         z-index: 1;
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.42), 0 22px 40px rgba(0, 0, 0, 0.62);
+        transform: translateY(-5px) scale(1.055);
+        border-color: #3b505d;
+        background-color: #151d24;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.48), 0 22px 40px rgba(0, 0, 0, 0.7);
     }
-}
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .texture-card:hover {
-        transform: translateY(-4px) scale(1.045);
+    @media (prefers-reduced-motion: reduce) {
+        .texture-card {
+            transition-duration: 180ms !important;
+        }
+
+        .texture-card:hover {
+            transform: scale(1.045);
+        }
     }
 }
 
@@ -2737,24 +2745,32 @@ footer p { line-height: 2; }
 }
 
 /* 操作ボタンはホバーで拡大し、押している間だけ縮める */
-@media (prefers-reduced-motion: no-preference) {
+:is(.download-button, .texture-download-button, .texture-edit-button,
+    .texture-delete-button, .submit-button, .page-button, .terms-button, .nav button) {
+    transition: scale 200ms cubic-bezier(0.2, 0.75, 0.25, 1), transform 200ms ease-out,
+        color 200ms ease-out, border-color 200ms ease-out, background-color 200ms ease-out,
+        box-shadow 200ms ease-out;
+}
+
+.nav button {
+    transform-origin: right center;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) {
     :is(.download-button, .texture-download-button, .texture-edit-button,
-        .texture-delete-button, .submit-button, .page-button, .terms-button, .nav button) {
-        transition: scale 160ms ease-out, transform 160ms ease-out, color 160ms ease-out,
-            border-color 160ms ease-out, background-color 160ms ease-out, box-shadow 160ms ease-out;
+        .texture-delete-button, .submit-button, .page-button, .terms-button, .nav button):hover:not(:disabled) {
+        scale: 1.035;
     }
 
-    .nav button {
-        transform-origin: right center;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
+    @media (prefers-reduced-motion: reduce) {
         :is(.download-button, .texture-download-button, .texture-edit-button,
-            .texture-delete-button, .submit-button, .page-button, .terms-button, .nav button):hover:not(:disabled) {
-            scale: 1.035;
+            .texture-delete-button, .submit-button, .page-button, .terms-button, .nav button) {
+            transition-duration: 160ms !important;
         }
     }
+}
 
+@media (prefers-reduced-motion: no-preference), (any-hover: hover) and (any-pointer: fine) {
     :is(.download-button, .texture-download-button, .texture-edit-button,
         .texture-delete-button, .submit-button, .page-button, .terms-button, .nav button):active:not(:disabled) {
         scale: 0.97;
