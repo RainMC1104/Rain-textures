@@ -2422,7 +2422,7 @@ html {
 
 /* Reduce the detail dialog accents and keep recurring UI colors consistent. */
 :root {
-    --rain-ink: #090c0f;
+    --rain-ink: #0c171f;
     --rain-panel: #11161b;
     --rain-line: #2a343c;
     --rain-blue: #8ed4f2;
@@ -2431,7 +2431,9 @@ html {
 }
 
 body {
-    background: var(--rain-ink);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(117, 200, 235, 0.15), transparent 46rem)
+        var(--rain-ink);
     color: var(--rain-text);
 }
 
@@ -2690,7 +2692,7 @@ footer p { line-height: 2; }
 @media (any-hover: hover) and (any-pointer: fine) {
     .texture-card:hover {
         z-index: 1;
-        transform: translateY(-5px) scale(1.055);
+        transform: translateY(-2px) scale(1.027);
         border-color: #3b505d;
         background-color: #151d24;
         box-shadow: 0 8px 18px rgba(0, 0, 0, 0.48), 0 22px 40px rgba(0, 0, 0, 0.7);
@@ -2702,7 +2704,7 @@ footer p { line-height: 2; }
         }
 
         .texture-card:hover {
-            transform: scale(1.045);
+            transform: scale(1.018);
         }
     }
 }
@@ -2720,19 +2722,28 @@ footer p { line-height: 2; }
     box-shadow: none;
 }
 
-/* ボタン:青の半透明塗りをやめ、罫線のみ。ホバーで罫線と文字をアクセント色に */
+/* ダウンロード操作は一覧と詳細で同じフィードバックを使う */
 .download-button,
-.texture-edit-button,
-.texture-delete-button,
 .texture-detail-box .texture-download-button {
+    border: 1px solid #365361;
+    background: #172831;
+    color: #e0f0f7;
+}
+
+:is(.download-button, .texture-detail-box .texture-download-button):is(:hover, :focus-visible) {
+    border-color: #a7dced;
+    background: #95cfe6;
+    color: #10242f;
+}
+
+.texture-edit-button,
+.texture-delete-button {
     border: 1px solid var(--rain-line);
     background: transparent;
     color: var(--rain-text);
 }
 
-.download-button:hover,
-.texture-edit-button:hover,
-.texture-detail-box .texture-download-button:hover {
+.texture-edit-button:hover {
     border-color: var(--rain-blue);
     background: transparent;
     color: var(--rain-blue);
@@ -2757,9 +2768,19 @@ footer p { line-height: 2; }
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    :is(.download-button, .texture-download-button, .texture-edit-button,
-        .texture-delete-button, .submit-button, .page-button, .terms-button, .nav button):hover:not(:disabled) {
+    :is(.download-button, .texture-download-button):hover:not(:disabled) {
+        scale: 1.055;
+    }
+
+    :is(.texture-edit-button, .texture-delete-button, .submit-button,
+        .page-button, .terms-button, .nav button):hover:not(:disabled) {
         scale: 1.035;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        :is(.download-button, .texture-download-button):hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2774,6 +2795,10 @@ footer p { line-height: 2; }
     :is(.download-button, .texture-download-button, .texture-edit-button,
         .texture-delete-button, .submit-button, .page-button, .terms-button, .nav button):active:not(:disabled) {
         scale: 0.97;
+    }
+
+    :is(.download-button, .texture-download-button):active:not(:disabled) {
+        transform: translateY(0);
     }
 }
 
