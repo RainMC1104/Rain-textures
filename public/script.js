@@ -34,8 +34,6 @@ const SIGNED_URL_EXPIRES =
 
 let textures = [];
 
-let filteredTextures = [];
-
 let currentPage = 1;
 
 let selectedTexture = null;
@@ -60,12 +58,6 @@ const nextPage =
 const pageNumber =
     document.getElementById("pageNumber");
 
-const searchInput =
-    document.getElementById("searchInput");
-
-const searchSubmit =
-    document.getElementById("searchSubmit");
-
 const postForm =
     document.getElementById("postForm");
 
@@ -74,9 +66,6 @@ const postSection =
 
 const postButton =
     document.getElementById("postButton");
-
-const searchButton =
-    document.getElementById("searchButton");
 
 const exploreButton =
     document.getElementById("exploreButton");
@@ -587,17 +576,11 @@ async function loadTextures() {
         await recordUniqueVisit();
 
 
-        filteredTextures =
-            [...textures];
-
-
-
-
         const totalPages =
             Math.max(
                 1,
                 Math.ceil(
-                    filteredTextures.length /
+                    textures.length /
                     ITEMS_PER_PAGE
                 )
             );
@@ -659,7 +642,7 @@ function renderTextures() {
 
 
     if (
-        filteredTextures.length === 0
+        textures.length === 0
     ) {
 
         textureGrid.innerHTML = `
@@ -667,12 +650,8 @@ function renderTextures() {
             <div class="no-results">
 
                 <strong>
-                    テクスチャが見つかりません
+                    公開中のテクスチャはありません
                 </strong>
-
-                <span>
-                    別の名前で検索してみてください。
-                </span>
 
             </div>
 
@@ -697,7 +676,7 @@ function renderTextures() {
 
 
     const pageTextures =
-        filteredTextures.slice(
+        textures.slice(
             start,
             end
         );
@@ -1323,7 +1302,7 @@ function updatePagination() {
         Math.max(
             1,
             Math.ceil(
-                filteredTextures.length /
+                textures.length /
                 ITEMS_PER_PAGE
             )
         );
@@ -1382,7 +1361,7 @@ if (
                 Math.max(
                     1,
                     Math.ceil(
-                        filteredTextures.length /
+                        textures.length /
                         ITEMS_PER_PAGE
                     )
                 );
@@ -1398,116 +1377,6 @@ if (
                 renderTextures();
 
                 scrollToTextures();
-
-            }
-
-        }
-    );
-
-}
-
-
-
-function performSearch() {
-
-    if (
-        !elementExists(searchInput)
-    ) {
-
-        return;
-
-    }
-
-
-    const keyword =
-        searchInput.value
-            .trim()
-            .toLowerCase();
-
-
-    if (
-        keyword === ""
-    ) {
-
-        filteredTextures =
-            [...textures];
-
-    } else {
-
-        filteredTextures =
-            textures.filter(
-                function (texture) {
-
-                    const name =
-                        String(
-                            texture.name || ""
-                        ).toLowerCase();
-
-
-                    const description =
-                        String(
-                            texture.description || ""
-                        ).toLowerCase();
-
-
-                    const version =
-                        String(
-                            texture.version || ""
-                        ).toLowerCase();
-
-
-                    return (
-                        name.includes(keyword) ||
-                        description.includes(keyword) ||
-                        version.includes(keyword)
-                    );
-
-                }
-            );
-
-    }
-
-
-    currentPage =
-        1;
-
-
-    renderTextures();
-
-    scrollToTextures();
-
-}
-
-
-
-if (
-    elementExists(searchSubmit)
-) {
-
-    searchSubmit.addEventListener(
-        "click",
-        performSearch
-    );
-
-}
-
-
-
-if (
-    elementExists(searchInput)
-) {
-
-    searchInput.addEventListener(
-        "keydown",
-        function (event) {
-
-            if (
-                event.key === "Enter"
-            ) {
-
-                event.preventDefault();
-
-                performSearch();
 
             }
 
@@ -1586,46 +1455,6 @@ if (
 
 
             openLoginModal();
-
-        }
-    );
-
-}
-
-
-if (
-    elementExists(searchButton)
-) {
-
-    searchButton.addEventListener(
-        "click",
-        function () {
-
-            if (
-                elementExists(textureSection)
-            ) {
-
-                textureSection.scrollIntoView({
-                    behavior: "smooth"
-                });
-
-            }
-
-
-            setTimeout(
-                function () {
-
-                    if (
-                        elementExists(searchInput)
-                    ) {
-
-                        searchInput.focus();
-
-                    }
-
-                },
-                500
-            );
 
         }
     );
