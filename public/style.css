@@ -2570,12 +2570,12 @@ footer {
 }
 
 .texture-card {
-    border-color: var(--rain-line);
+    border-color: #212c35;
     background: var(--rain-panel);
 }
 
 .texture-card:hover {
-    border-color: #52616a;
+    border-color: #384d5a;
 }
 
 .texture-version {
