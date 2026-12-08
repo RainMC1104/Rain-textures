@@ -367,18 +367,6 @@ main {
 }
 
 
-.texture-card:hover {
-    transform:
-        translateY(-5px);
-
-    border-color:
-        rgba(142, 212, 242, 0.4);
-
-    box-shadow:
-        0 15px 40px
-        rgba(142, 212, 242, 0.08);
-}
-
 
 .texture-image {
     display: block;
@@ -396,12 +384,6 @@ main {
         transform 0.35s ease;
 }
 
-
-.texture-card:hover
-.texture-image {
-    transform:
-        scale(1.025);
-}
 
 
 .texture-info {
@@ -506,13 +488,6 @@ main {
         0.2s ease;
 }
 
-
-.download-button:hover {
-    background:
-        #8ed4f2;
-
-    color: #061016;
-}
 
 .no-results {
     grid-column:
@@ -1078,17 +1053,6 @@ main {
         0.2s ease;
 }
 
-
-.texture-download-button:hover {
-    background:
-        #8ed4f2;
-
-    color: #061016;
-
-    box-shadow:
-        0 0 25px
-        rgba(142, 212, 242, 0.25);
-}
 
 
 footer {
@@ -1982,8 +1946,7 @@ body {
 }
 
 .hero-button:hover,
-.submit-button:hover,
-.texture-download-button:hover {
+.submit-button:hover {
     border-color: #b4e6fb;
     background: #b4e6fb;
     color: #091116;
@@ -1999,20 +1962,9 @@ body {
     transition: border-color 0.2s ease;
 }
 
-.texture-card:hover {
-    transform: none;
-    border-color: #64899b;
-    box-shadow: none;
-}
-
 .texture-image {
     background: #080b0e;
     transition: filter 0.2s ease;
-}
-
-.texture-card:hover .texture-image {
-    transform: none;
-    filter: brightness(1.04);
 }
 
 .texture-name {
@@ -2042,11 +1994,6 @@ body {
     background: var(--rain-blue);
     color: #091116;
     box-shadow: none;
-}
-
-.download-button:hover {
-    background: #b4e6fb;
-    color: #091116;
 }
 
 .no-results {
@@ -2272,13 +2219,6 @@ html {
         0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
-.texture-card:hover {
-    border-color: #739db0;
-    box-shadow:
-        inset 0 1px 0 rgba(224, 241, 248, 0.09),
-        0 12px 25px rgba(0, 0, 0, 0.3);
-}
-
 .hero-button,
 .download-button,
 .submit-button,
@@ -2291,9 +2231,7 @@ html {
 }
 
 .hero-button:hover,
-.download-button:hover,
-.submit-button:hover,
-.texture-download-button:hover {
+.submit-button:hover {
     background: linear-gradient(180deg, #c3edfc, #9bd8f1);
     border-color: #d0f1fc;
     box-shadow:
@@ -2327,11 +2265,6 @@ html {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
 }
 
-.texture-card:hover {
-    border-color: #7593a1;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-}
-
 .texture-version {
     border-color: transparent;
 }
@@ -2345,8 +2278,7 @@ html {
 }
 
 .hero-button:hover,
-.submit-button:hover,
-.texture-download-button:hover {
+.submit-button:hover {
     background: var(--rain-blue);
     border-color: transparent;
     box-shadow: none;
@@ -2355,13 +2287,6 @@ html {
 .download-button {
     border-color: transparent;
     background: rgba(142, 212, 242, 0.12);
-    color: var(--rain-blue);
-    box-shadow: none;
-}
-
-.download-button:hover {
-    border-color: transparent;
-    background: rgba(142, 212, 242, 0.2);
     color: var(--rain-blue);
     box-shadow: none;
 }
@@ -2473,10 +2398,6 @@ footer {
     background: var(--rain-panel);
 }
 
-.texture-card:hover {
-    border-color: #384d5a;
-}
-
 .texture-version {
     border-color: transparent;
     background: transparent;
@@ -2485,11 +2406,6 @@ footer {
 
 .download-button {
     background: rgba(142, 212, 242, 0.1);
-    color: var(--rain-blue);
-}
-
-.download-button:hover {
-    background: rgba(142, 212, 242, 0.16);
     color: var(--rain-blue);
 }
 
@@ -2513,13 +2429,6 @@ footer {
 .texture-detail-box .texture-download-button {
     border-color: transparent;
     background: rgba(142, 212, 242, 0.1);
-    color: var(--rain-blue);
-    box-shadow: none;
-}
-
-.texture-detail-box .texture-download-button:hover {
-    border-color: transparent;
-    background: rgba(142, 212, 242, 0.16);
     color: var(--rain-blue);
     box-shadow: none;
 }
@@ -2591,8 +2500,18 @@ main {
 }
 
 @media (max-width: 600px) {
+    body {
+        background:
+            radial-gradient(ellipse 110% 34rem at 50% 0%, rgba(117, 200, 235, 0.16), transparent)
+            #19303d;
+    }
+
     main {
         padding-top: 62px;
+    }
+
+    footer {
+        background: transparent;
     }
 }
 
@@ -2679,8 +2598,14 @@ footer p { line-height: 2; }
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28), 0 14px 28px rgba(0, 0, 0, 0.38);
     transition: transform 300ms cubic-bezier(0.2, 0.75, 0.25, 1),
-        box-shadow 280ms ease, border-color 280ms ease, background-color 280ms ease;
+        box-shadow 280ms ease, background-color 280ms ease;
     animation: none;
+}
+
+@media (max-width: 600px) {
+    .texture-card {
+        box-shadow: 0 3px 7px rgba(0, 0, 0, 0.46), 0 11px 22px rgba(0, 0, 0, 0.5);
+    }
 }
 
 @media (max-width: 360px) {
@@ -2693,9 +2618,12 @@ footer p { line-height: 2; }
     .texture-card:hover {
         z-index: 1;
         transform: translateY(-2px) scale(1.027);
-        border-color: #3b505d;
         background-color: #151d24;
         box-shadow: 0 8px 18px rgba(0, 0, 0, 0.48), 0 22px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .texture-card:hover .texture-image {
+        filter: brightness(1.04);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2730,10 +2658,11 @@ footer p { line-height: 2; }
     color: #e0f0f7;
 }
 
-:is(.download-button, .texture-detail-box .texture-download-button):is(:hover, :focus-visible) {
-    border-color: #a7dced;
-    background: #95cfe6;
+:is(.download-button, .texture-detail-box .texture-download-button):is(:focus-visible, :active) {
+    border-color: #b9efff;
+    background: #a5e5f8;
     color: #10242f;
+    box-shadow: 0 0 10px rgba(130, 221, 252, 0.45);
 }
 
 .texture-edit-button,
@@ -2768,8 +2697,12 @@ footer p { line-height: 2; }
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
-    :is(.download-button, .texture-download-button):hover:not(:disabled) {
+    :is(.download-button, .texture-detail-box .texture-download-button):hover:not(:active, :disabled) {
         scale: 1.055;
+        border-color: #c4f3ff;
+        background: #a5e5f8;
+        color: #10242f;
+        box-shadow: 0 0 8px rgba(158, 232, 255, 0.7), 0 0 20px rgba(104, 212, 252, 0.48);
     }
 
     :is(.texture-edit-button, .texture-delete-button, .submit-button,
