@@ -10,11 +10,13 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Rain Texture</title>
+    <title data-i18n="siteTitle">Rain Texture</title>
 
     <meta
         name="description"
         content="Minecraft用テクスチャ・リソースパック配布サイト"
+        data-i18n-attr="content"
+        data-i18n="metaDescription"
     >
 
     <link
@@ -37,6 +39,8 @@
         id="logoButton"
         type="button"
         aria-label="Rain Texture ホーム"
+        data-i18n-attr="aria-label"
+        data-i18n="homeLabel"
     >
         <img class="logo-avatar" src="favicon.png" alt="" aria-hidden="true">
         RAIN<span>TEXTURE</span>
@@ -48,11 +52,22 @@
         <nav class="nav">
 
             <button
+                id="languageToggle"
+                class="language-toggle"
+                type="button"
+                aria-label="英語に切り替え"
+                data-i18n-attr="aria-label"
+                data-i18n="languageToggleAria"
+            >
+                EN
+            </button>
+
+            <button
                 id="postButton"
                 type="button"
                 style="display: none;"
             >
-                POST
+                <span data-i18n="postNav">POST</span>
             </button>
 
 
@@ -62,7 +77,7 @@
                 id="loginButton"
                 type="button"
             >
-                LOG IN
+                <span data-i18n="loginSubmit">LOG IN</span>
             </button>
 
 
@@ -72,13 +87,13 @@
                 type="button"
                 style="display: none;"
             >
-                LOGOUT
+                <span data-i18n="logout">LOGOUT</span>
             </button>
 
-            <div id="visitorStatsPanel" class="visitor-stats-panel" style="display:none;" aria-live="polite" title="管理者専用のサイト訪問数">
-                <span class="visitor-stats-label">VISITS</span>
+            <div id="visitorStatsPanel" class="visitor-stats-panel" style="display:none;" aria-live="polite" title="管理者専用のサイト訪問数" data-i18n-attr="title" data-i18n="visitorStatsTitle">
+                <span class="visitor-stats-label" data-i18n="visits">VISITS</span>
                 <strong id="visitorStatsValue">...</strong>
-                <button type="button" id="refreshVisitorStats" aria-label="訪問数を更新" title="訪問数を更新" onclick="loadAdminVisitorStats()">↻</button>
+                <button type="button" id="refreshVisitorStats" aria-label="訪問数を更新" title="訪問数を更新" onclick="loadAdminVisitorStats()" data-i18n-attr="aria-label|title" data-i18n="refreshVisitorStats">↻</button>
             </div>
 
         </nav>
@@ -114,7 +129,7 @@
                     id="previousPage"
                     type="button"
                 >
-                    PREVIOUS
+                    <span data-i18n="previous">PREVIOUS</span>
                 </button>
 
 
@@ -128,7 +143,7 @@
                     id="nextPage"
                     type="button"
                 >
-                    NEXT
+                    <span data-i18n="next">NEXT</span>
                 </button>
 
             </div>
@@ -147,12 +162,12 @@
             <div class="post-container">
 
 
-                <h2>
+                <h2 data-i18n="postHeading">
                     テクスチャを投稿
                 </h2>
 
 
-                <p class="post-description">
+                <p class="post-description" data-i18n="postDescription">
                     RainがテクスチャをPOSTして、
                     みんなに共有する...
                 </p>
@@ -165,7 +180,7 @@
                     id="loginStatus"
                     class="login-status"
                 >
-                    管理者確認中...
+                    <span data-i18n="checkingAdmin">管理者確認中...</span>
                 </div>
 
 
@@ -180,7 +195,7 @@
 
                     <div class="form-group">
 
-                        <label for="textureName">
+                        <label for="textureName" data-i18n="textureNameLabel">
                             テクスチャ名
                         </label>
 
@@ -189,6 +204,8 @@
                             id="textureName"
                             type="text"
                             placeholder="例：Rain PvP Pack"
+                            data-i18n-attr="placeholder"
+                            data-i18n="textureNamePlaceholder"
                             required
                         >
 
@@ -199,7 +216,7 @@
 
                     <div class="form-group">
 
-                        <label for="textureDescription">
+                        <label for="textureDescription" data-i18n="descriptionLabel">
                             説明
                         </label>
 
@@ -207,13 +224,15 @@
                         <textarea
                             id="textureDescription"
                             placeholder="テクスチャの説明を書いてください。"
+                            data-i18n-attr="placeholder"
+                            data-i18n="descriptionPlaceholder"
                         ></textarea>
 
                     </div>
 
                     <div class="form-group">
 
-                        <label for="textureVersion">
+                        <label for="textureVersion" data-i18n="versionLabel">
                             バージョン
                         </label>
 
@@ -222,6 +241,8 @@
                             id="textureVersion"
                             type="text"
                             placeholder="例：1.0.0"
+                            data-i18n-attr="placeholder"
+                            data-i18n="versionPlaceholder"
                             required
                         >
 
@@ -230,7 +251,7 @@
 
                     <div class="form-group">
 
-                        <label for="textureImage">
+                        <label for="textureImage" data-i18n="previewImageLabel">
                             プレビュー画像
                         </label>
 
@@ -246,7 +267,7 @@
 
                     <div class="form-group">
 
-                        <label for="textureFile">
+                        <label for="textureFile" data-i18n="textureFileLabel">
                             テクスチャファイル
                         </label>
 
@@ -264,7 +285,7 @@
                         class="submit-button"
                         type="submit"
                     >
-                        投稿する
+                        <span data-i18n="postSubmit">投稿する</span>
                     </button>
 
 
@@ -293,6 +314,8 @@
                 id="closeTextureModal"
                 type="button"
                 aria-label="閉じる"
+                data-i18n-attr="aria-label"
+                data-i18n="close"
             >
                 ×
             </button>
@@ -341,7 +364,7 @@
                 class="texture-download-button"
                 type="button"
             >
-                ダウンロード
+                <span data-i18n="download">ダウンロード</span>
             </button>
 
 
@@ -365,19 +388,21 @@
                 id="closeLoginModal"
                 type="button"
                 aria-label="閉じる"
+                data-i18n-attr="aria-label"
+                data-i18n="close"
             >
                 ×
             </button>
 
 
 
-            <h2>
+            <h2 data-i18n="loginHeading">
                 管理者ログイン
             </h2>
 
 
 
-            <p class="modal-text">
+            <p class="modal-text" data-i18n="loginDescription">
                 Rain Texture管理者専用ログイン
             </p>
 
@@ -388,7 +413,7 @@
 
                 <div class="form-group">
 
-                    <label for="loginEmail">
+                    <label for="loginEmail" data-i18n="emailLabel">
                         EMAIL
                     </label>
 
@@ -397,6 +422,8 @@
                         id="loginEmail"
                         type="email"
                         placeholder="管理者メールアドレス"
+                        data-i18n-attr="placeholder"
+                        data-i18n="emailPlaceholder"
                         required
                     >
 
@@ -406,7 +433,7 @@
 
                 <div class="form-group">
 
-                    <label for="loginPassword">
+                    <label for="loginPassword" data-i18n="passwordLabel">
                         PASSWORD
                     </label>
 
@@ -415,6 +442,8 @@
                         id="loginPassword"
                         type="password"
                         placeholder="パスワード"
+                        data-i18n-attr="placeholder"
+                        data-i18n="passwordPlaceholder"
                         required
                     >
 
@@ -426,7 +455,7 @@
                     class="submit-button"
                     type="submit"
                 >
-                    ログイン
+                    <span data-i18n="loginSubmit">ログイン</span>
                 </button>
 
 
@@ -462,35 +491,37 @@
                 id="closeTermsModal"
                 type="button"
                 aria-label="閉じる"
+                data-i18n-attr="aria-label"
+                data-i18n="close"
             >
                 ×
             </button>
 
-            <h2 class="terms-title">
-                利用規約
+            <h2 class="terms-title" data-i18n="termsTitle">
+                <span data-i18n="termsTitle">利用規約</span>
             </h2>
 
 
             <div class="terms-content">
 
                 <div class="terms-section">
-                    <h3>このサイトについて</h3>
-                    <p>Rain TextureはMinecraft向けのテクスチャ・リソースパックを共有するサイトです。</p>
+                    <h3 data-i18n="termsAboutTitle">このサイトについて</h3>
+                    <p data-i18n="termsAboutText">Rain TextureはMinecraft向けのテクスチャ・リソースパックを共有するサイトです。</p>
                 </div>
 
                 <div class="terms-section">
-                    <h3>利用について</h3>
-                    <p>掲載されているテクスチャは各テクスチャの配布条件に従って利用してください。再配布や改変版の配布については、各テクスチャの作者が定めた条件に従ってください。</p>
+                    <h3 data-i18n="termsUseTitle">利用について</h3>
+                    <p data-i18n="termsUseText">掲載されているテクスチャは各テクスチャの配布条件に従って利用してください。再配布や改変版の配布については、各テクスチャの作者が定めた条件に従ってください。</p>
                 </div>
 
                 <div class="terms-section">
-                    <h3>免責事項</h3>
-                    <p>当サイトで配布されているファイルの利用によって発生した問題について、サイト運営者は責任を負いません。Minecraft本体やその他サービスについては、それぞれの運営元の規約に従ってください。</p>
+                    <h3 data-i18n="termsDisclaimerTitle">免責事項</h3>
+                    <p data-i18n="termsDisclaimerText">当サイトで配布されているファイルの利用によって発生した問題について、サイト運営者は責任を負いません。Minecraft本体やその他サービスについては、それぞれの運営元の規約に従ってください。</p>
                 </div>
 
                 <div class="terms-section">
-                    <h3>禁止事項</h3>
-                    <p>
+                    <h3 data-i18n="termsProhibitedTitle">禁止事項</h3>
+                    <p data-i18n="termsProhibitedText" data-i18n-render="html">
                         サイトへの不正アクセス<br>
                         サイトやサーバーへの攻撃<br>
                         他人への迷惑行為<br>
@@ -500,13 +531,13 @@
                 </div>
 
                 <div class="terms-section">
-                    <h3>規約の変更</h3>
-                    <p>必要に応じて利用規約を変更する場合があります。</p>
+                    <h3 data-i18n="termsChangesTitle">規約の変更</h3>
+                    <p data-i18n="termsChangesText">必要に応じて利用規約を変更する場合があります。</p>
                 </div>
 
                 <div class="terms-section">
-                    <h3>お問い合わせ</h3>
-                    <p>問題や削除依頼などがある場合は、Discordのダイレクトメッセージ、またはメール（r23032167@gmail.com）にてサイト管理者までご連絡ください。</p>
+                    <h3 data-i18n="termsContactTitle">お問い合わせ</h3>
+                    <p data-i18n="termsContactText">問題や削除依頼などがある場合は、Discordのダイレクトメッセージ、またはメール（r23032167@gmail.com）にてサイト管理者までご連絡ください。</p>
                 </div>
 
             </div>
@@ -531,45 +562,47 @@
                 id="closePrivacyModal"
                 type="button"
                 aria-label="閉じる"
+                data-i18n-attr="aria-label"
+                data-i18n="close"
             >
                 ×
             </button>
 
-            <h2 class="terms-title">
-                プライバシーポリシー
+            <h2 class="terms-title" data-i18n="privacyTitle">
+                <span data-i18n="privacyTitle">プライバシーポリシー</span>
             </h2>
 
 
             <div class="terms-content">
 
                 <div class="terms-section">
-                    <h3>個人情報の取得について</h3>
-                    <p>当サイトでは、お問い合わせの際にDiscordのユーザー名やメールアドレスなどの情報をご提供いただく場合がありますが、これらの情報はお問い合わせへの対応以外の目的では使用しません。</p>
+                    <h3 data-i18n="privacyCollectionTitle">個人情報の取得について</h3>
+                    <p data-i18n="privacyCollectionText">当サイトでは、お問い合わせの際にDiscordのユーザー名やメールアドレスなどの情報をご提供いただく場合がありますが、これらの情報はお問い合わせへの対応以外の目的では使用しません。</p>
                 </div>
 
                 <div class="terms-section">
-                    <h3>アクセス解析ツールについて</h3>
-                    <p>当サイトでは、サイトの利用状況を把握するためにアクセス解析ツールを使用する場合があります。これらのツールはCookieを使用してデータを収集しますが、個人を特定する情報は含まれません。収集されたデータは各ツールの提供事業者のプライバシーポリシーに基づいて管理されます。</p>
+                    <h3 data-i18n="privacyAnalyticsTitle">アクセス解析ツールについて</h3>
+                    <p data-i18n="privacyAnalyticsText">当サイトでは、サイトの利用状況を把握するためにアクセス解析ツールを使用する場合があります。これらのツールはCookieを使用してデータを収集しますが、個人を特定する情報は含まれません。収集されたデータは各ツールの提供事業者のプライバシーポリシーに基づいて管理されます。</p>
                 </div>
 
                 <div class="terms-section">
-                    <h3>免責事項</h3>
-                    <p>当サイトのコンテンツ・情報について、可能な限り正確な情報を掲載するよう努めていますが、正確性や安全性を保証するものではありません。当サイトの利用によって生じたいかなる損害についても、サイト運営者は責任を負いません。</p>
+                    <h3 data-i18n="privacyDisclaimerTitle">免責事項</h3>
+                    <p data-i18n="privacyDisclaimerText">当サイトのコンテンツ・情報について、可能な限り正確な情報を掲載するよう努めていますが、正確性や安全性を保証するものではありません。当サイトの利用によって生じたいかなる損害についても、サイト運営者は責任を負いません。</p>
                 </div>
 
                 <div class="terms-section">
-                    <h3>著作権について</h3>
-                    <p>当サイトで配布されているテクスチャの著作権は、制作者に帰属します。無断転載・無断使用を固く禁じます。</p>
+                    <h3 data-i18n="privacyCopyrightTitle">著作権について</h3>
+                    <p data-i18n="privacyCopyrightText">当サイトで配布されているテクスチャの著作権は、制作者に帰属します。無断転載・無断使用を固く禁じます。</p>
                 </div>
 
                 <div class="terms-section">
-                    <h3>プライバシーポリシーの変更について</h3>
-                    <p>当サイトは、必要に応じて本ポリシーの内容を予告なく変更することがあります。変更後のプライバシーポリシーは、本ページに掲載した時点から効力を持つものとします。</p>
+                    <h3 data-i18n="privacyChangesTitle">プライバシーポリシーの変更について</h3>
+                    <p data-i18n="privacyChangesText">当サイトは、必要に応じて本ポリシーの内容を予告なく変更することがあります。変更後のプライバシーポリシーは、本ページに掲載した時点から効力を持つものとします。</p>
                 </div>
 
                 <div class="terms-section">
-                    <h3>お問い合わせ</h3>
-                    <p>本ポリシーに関するお問い合わせは、Discordのダイレクトメッセージ、またはメール（r23032167@gmail.com）までご連絡ください。</p>
+                    <h3 data-i18n="privacyContactTitle">お問い合わせ</h3>
+                    <p data-i18n="privacyContactText">本ポリシーに関するお問い合わせは、Discordのダイレクトメッセージ、またはメール（r23032167@gmail.com）までご連絡ください。</p>
                 </div>
 
             </div>
