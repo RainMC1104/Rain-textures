@@ -31,6 +31,235 @@ const ITEMS_PER_PAGE = 18;
 const SIGNED_URL_EXPIRES =
     600;
 
+const translations = {
+    ja: {
+        siteTitle: "Rain Texture",
+        metaDescription: "Minecraft用テクスチャ・リソースパック配布サイト",
+        homeLabel: "Rain Texture ホーム",
+        languageToggleAria: "英語に切り替え",
+        visitorStatsTitle: "管理者専用のサイト訪問数",
+        refreshVisitorStats: "訪問数を更新",
+        visits: "訪問",
+        previous: "前へ",
+        next: "次へ",
+        postHeading: "テクスチャを投稿",
+        postNav: "投稿",
+        logout: "ログアウト",
+        postDescription: "RainがテクスチャをPOSTして、みんなに共有する...",
+        checkingAdmin: "管理者確認中...",
+        textureNameLabel: "テクスチャ名",
+        textureNamePlaceholder: "例：Rain PvP Pack",
+        descriptionLabel: "説明",
+        descriptionPlaceholder: "テクスチャの説明を書いてください。",
+        versionLabel: "バージョン",
+        versionPlaceholder: "例：1.0.0",
+        previewImageLabel: "プレビュー画像",
+        textureFileLabel: "テクスチャファイル",
+        postSubmit: "投稿する",
+        close: "閉じる",
+        download: "ダウンロード",
+        loginHeading: "管理者ログイン",
+        loginDescription: "Rain Texture管理者専用ログイン",
+        emailLabel: "メールアドレス",
+        emailPlaceholder: "管理者メールアドレス",
+        passwordLabel: "パスワード",
+        passwordPlaceholder: "パスワード",
+        loginSubmit: "ログイン",
+        termsTitle: "利用規約",
+        privacyTitle: "プライバシーポリシー",
+        loading: "読み込み中",
+        loadingTextures: "テクスチャを読み込んでいます。",
+        loadFailed: "テクスチャを読み込めませんでした",
+        databaseCheck: "SupabaseのDatabase設定を確認してください。",
+        noTextures: "公開中のテクスチャはありません",
+        unexpectedError: "エラーが発生しました",
+        consoleCheck: "ブラウザのコンソールを確認してください。",
+        downloadCount: "ダウンロード",
+        edit: "編集",
+        delete: "削除",
+        preparing: "準備中...",
+        downloadAgain: "もう一度ダウンロード",
+        downloadFailed: "ダウンロードに失敗しました。",
+        adminOnlyPost: "管理者のみ投稿できます。",
+        adminLoginRequired: "管理者としてログインしてください。",
+        postFormCheck: "投稿フォームの設定を確認してください。",
+        nameRequired: "テクスチャ名を入力してください。",
+        versionRequired: "バージョンを入力してください。",
+        imageRequired: "プレビュー画像を選択してください。",
+        fileRequired: "テクスチャファイルを選択してください。",
+        postSuccess: "テクスチャを投稿しました！",
+        postFailed: "テクスチャの投稿に失敗しました。",
+        loginFieldsRequired: "メールアドレスとパスワードを入力してください。",
+        loggingIn: "ログインしています...",
+        loginFailed: "ログインできませんでした。メールアドレス・パスワードを確認してください。",
+        userFailed: "ユーザー情報を取得できませんでした。",
+        notAdmin: "このアカウントはRain Textureの管理者ではありません。",
+        loginSuccess: "管理者としてログインしました！",
+        adminLoggedIn: "ADMINISTRATOR — ログイン中",
+        adminArea: "管理者専用エリア",
+        statsLoading: "読み込み中...",
+        statsFailed: "取得できません（SQL設定を確認）",
+        termsAboutTitle: "このサイトについて",
+        termsAboutText: "Rain TextureはMinecraft向けのテクスチャ・リソースパックを共有するサイトです。",
+        termsUseTitle: "利用について",
+        termsUseText: "掲載されているテクスチャは各テクスチャの配布条件に従って利用してください。再配布や改変版の配布については、各テクスチャの作者が定めた条件に従ってください。",
+        termsDisclaimerTitle: "免責事項",
+        termsDisclaimerText: "当サイトで配布されているファイルの利用によって発生した問題について、サイト運営者は責任を負いません。Minecraft本体やその他サービスについては、それぞれの運営元の規約に従ってください。",
+        termsProhibitedTitle: "禁止事項",
+        termsProhibitedText: "サイトへの不正アクセス<br>サイトやサーバーへの攻撃<br>他人への迷惑行為<br>違法なファイルのアップロード<br>その他、サイト運営を妨害する行為",
+        termsChangesTitle: "規約の変更",
+        termsChangesText: "必要に応じて利用規約を変更する場合があります。",
+        termsContactTitle: "お問い合わせ",
+        termsContactText: "問題や削除依頼などがある場合は、Discordのダイレクトメッセージ、またはメール（r23032167@gmail.com）にてサイト管理者までご連絡ください。",
+        privacyCollectionTitle: "個人情報の取得について",
+        privacyCollectionText: "当サイトでは、お問い合わせの際にDiscordのユーザー名やメールアドレスなどの情報をご提供いただく場合がありますが、これらの情報はお問い合わせへの対応以外の目的では使用しません。",
+        privacyAnalyticsTitle: "アクセス解析ツールについて",
+        privacyAnalyticsText: "当サイトでは、サイトの利用状況を把握するためにアクセス解析ツールを使用する場合があります。これらのツールはCookieを使用してデータを収集しますが、個人を特定する情報は含まれません。",
+        privacyDisclaimerTitle: "免責事項",
+        privacyDisclaimerText: "当サイトのコンテンツ・情報について、可能な限り正確な情報を掲載するよう努めていますが、正確性や安全性を保証するものではありません。",
+        privacyCopyrightTitle: "著作権について",
+        privacyCopyrightText: "当サイトで配布されているテクスチャの著作権は、制作者に帰属します。無断転載・無断使用を固く禁じます。",
+        privacyChangesTitle: "プライバシーポリシーの変更について",
+        privacyChangesText: "当サイトは、必要に応じて本ポリシーの内容を予告なく変更することがあります。",
+        privacyContactTitle: "お問い合わせ",
+        privacyContactText: "本ポリシーに関するお問い合わせは、Discordのダイレクトメッセージ、またはメール（r23032167@gmail.com）までご連絡ください。"
+    },
+    en: {
+        siteTitle: "Rain Texture",
+        metaDescription: "Minecraft texture and resource pack distribution site",
+        homeLabel: "Rain Texture home",
+        languageToggleAria: "Switch to Japanese",
+        visitorStatsTitle: "Administrator-only site visits",
+        refreshVisitorStats: "Refresh visit count",
+        visits: "VISITS",
+        previous: "PREVIOUS",
+        next: "NEXT",
+        postHeading: "Post a Texture",
+        postNav: "POST",
+        logout: "LOGOUT",
+        postDescription: "Rain posts textures to share with everyone...",
+        checkingAdmin: "Checking administrator...",
+        textureNameLabel: "Texture Name",
+        textureNamePlaceholder: "Example: Rain PvP Pack",
+        descriptionLabel: "Description",
+        descriptionPlaceholder: "Write a description of the texture.",
+        versionLabel: "Version",
+        versionPlaceholder: "Example: 1.0.0",
+        previewImageLabel: "Preview Image",
+        textureFileLabel: "Texture File",
+        postSubmit: "Post",
+        close: "Close",
+        download: "Download",
+        loginHeading: "Administrator Login",
+        loginDescription: "Rain Texture administrator login",
+        emailLabel: "EMAIL",
+        emailPlaceholder: "Administrator email",
+        passwordLabel: "PASSWORD",
+        passwordPlaceholder: "Password",
+        loginSubmit: "LOG IN",
+        termsTitle: "Terms of Use",
+        privacyTitle: "Privacy Policy",
+        loading: "Loading",
+        loadingTextures: "Loading textures...",
+        loadFailed: "Could not load textures",
+        databaseCheck: "Please check the Supabase database settings.",
+        noTextures: "No textures are currently published",
+        unexpectedError: "An error occurred",
+        consoleCheck: "Please check the browser console.",
+        downloadCount: "downloads",
+        edit: "EDIT",
+        delete: "DELETE",
+        preparing: "Preparing...",
+        downloadAgain: "Download again",
+        downloadFailed: "Download failed.",
+        adminOnlyPost: "Only administrators can post.",
+        adminLoginRequired: "Please log in as an administrator.",
+        postFormCheck: "Please check the post form settings.",
+        nameRequired: "Please enter a texture name.",
+        versionRequired: "Please enter a version.",
+        imageRequired: "Please select a preview image.",
+        fileRequired: "Please select a texture file.",
+        postSuccess: "Texture posted successfully!",
+        postFailed: "Failed to post texture.",
+        loginFieldsRequired: "Please enter your email address and password.",
+        loggingIn: "Logging in...",
+        loginFailed: "Login failed. Please check your email address and password.",
+        userFailed: "Could not retrieve user information.",
+        notAdmin: "This account is not a Rain Texture administrator.",
+        loginSuccess: "Logged in as administrator!",
+        adminLoggedIn: "ADMINISTRATOR — LOGGED IN",
+        adminArea: "Administrator area",
+        statsLoading: "Loading...",
+        statsFailed: "Unavailable (check SQL settings)",
+        termsAboutTitle: "About This Site",
+        termsAboutText: "Rain Texture is a site for sharing Minecraft textures and resource packs.",
+        termsUseTitle: "Use",
+        termsUseText: "Use each published texture according to its distribution conditions. Redistribution and modified versions are governed by the author's terms.",
+        termsDisclaimerTitle: "Disclaimer",
+        termsDisclaimerText: "The site operator is not responsible for issues caused by using distributed files. For Minecraft and other services, follow their respective terms.",
+        termsProhibitedTitle: "Prohibited Activities",
+        termsProhibitedText: "Unauthorized access to the site<br>Attacks against the site or servers<br>Harassment of others<br>Uploading illegal files<br>Any activity that interferes with site operations",
+        termsChangesTitle: "Changes to These Terms",
+        termsChangesText: "These Terms of Use may be changed when necessary.",
+        termsContactTitle: "Contact",
+        termsContactText: "For reports or removal requests, contact the administrator via Discord direct message or email (r23032167@gmail.com).",
+        privacyCollectionTitle: "Collection of Personal Information",
+        privacyCollectionText: "When you contact us, we may receive information such as your Discord username or email address. This information is used only to respond to inquiries.",
+        privacyAnalyticsTitle: "Analytics Tools",
+        privacyAnalyticsText: "We may use analytics tools to understand site usage. These tools use cookies but do not collect personally identifiable information.",
+        privacyDisclaimerTitle: "Disclaimer",
+        privacyDisclaimerText: "We strive to provide accurate content, but do not guarantee its accuracy or safety. The site operator is not liable for damages arising from site use.",
+        privacyCopyrightTitle: "Copyright",
+        privacyCopyrightText: "Copyright for textures distributed on this site belongs to their creators. Unauthorized redistribution or use is strictly prohibited.",
+        privacyChangesTitle: "Changes to This Policy",
+        privacyChangesText: "This policy may be changed without notice when necessary.",
+        privacyContactTitle: "Contact",
+        privacyContactText: "For questions about this policy, contact us via Discord direct message or email (r23032167@gmail.com)."
+    }
+};
+
+let currentLanguage = localStorage.getItem("rain_texture_language") === "en" ? "en" : "ja";
+
+function t(key) {
+    return translations[currentLanguage][key] || translations.ja[key] || key;
+}
+
+function applyTranslations() {
+    document.documentElement.lang = currentLanguage;
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        const attrNames = (element.dataset.i18nAttr || "").split("|").filter(Boolean);
+        if (attrNames.length) {
+            attrNames.forEach(attr => element.setAttribute(attr, t(key)));
+        } else if (element.dataset.i18nRender === "html") {
+            element.innerHTML = t(key);
+        } else {
+            element.textContent = t(key);
+        }
+    });
+
+    document.querySelectorAll("[data-i18n-attr][data-i18n]").forEach(element => {
+        const attrNames = (element.dataset.i18nAttr || "").split("|").filter(Boolean);
+        const key = element.dataset.i18n;
+        attrNames.forEach(attr => element.setAttribute(attr, t(key)));
+    });
+
+    const toggle = document.getElementById("languageToggle");
+    if (toggle) {
+        toggle.textContent = currentLanguage === "ja" ? "EN" : "日本語";
+        toggle.setAttribute("aria-label", t("languageToggleAria"));
+    }
+
+    document.title = t("siteTitle");
+}
+
+function setLanguage(language) {
+    currentLanguage = language === "en" ? "en" : "ja";
+    localStorage.setItem("rain_texture_language", currentLanguage);
+    applyTranslations();
+    if (textures.length > 0) renderTextures();
+    if (isAdmin) loadAdminVisitorStats();
+}
 
 let textures = [];
 
@@ -72,6 +301,9 @@ const exploreButton =
 
 const logoButton =
     document.getElementById("logoButton");
+
+const languageToggle =
+    document.getElementById("languageToggle");
 
 const textureSection =
     document.getElementById("textureSection");
@@ -250,16 +482,18 @@ async function loadAdminVisitorStats() {
     if (!isAdmin) return;
     const output = document.getElementById("visitorStatsValue");
     if (!output) return;
-    output.textContent = "読み込み中...";
+    output.textContent = t("statsLoading");
     try {
         const { data, error } = await supabaseClient.rpc("get_admin_unique_visit_count");
         if (error) throw error;
         // The RPC itself checks auth.uid(); UI hiding is not the security boundary.
-        output.textContent = Number(data || 0).toLocaleString("ja-JP") + " 回";
+        output.textContent = currentLanguage === "ja"
+            ? Number(data || 0).toLocaleString("ja-JP") + " 回"
+            : Number(data || 0).toLocaleString("en-US") + " visits";
         visitorStatsLoaded = true;
     } catch (error) {
         console.error("Admin visitor stats failed:", error);
-        output.textContent = "取得できません（SQL設定を確認）";
+        output.textContent = t("statsFailed");
     }
 }
 
@@ -438,8 +672,8 @@ function updateAdminState() {
 
         loginStatus.textContent =
             isAdmin
-                ? "ADMINISTRATOR — ログイン中"
-                : "管理者専用エリア";
+                ? t("adminLoggedIn")
+                : t("adminArea");
 
     }
 
@@ -509,11 +743,11 @@ async function loadTextures() {
         <div class="no-results">
 
             <strong>
-                読み込み中
+                ${t("loading")}
             </strong>
 
             <span>
-                テクスチャを読み込んでいます。
+                ${t("loadingTextures")}
             </span>
 
         </div>
@@ -551,11 +785,11 @@ async function loadTextures() {
                 <div class="no-results">
 
                     <strong>
-                        テクスチャを読み込めませんでした
+                        ${t("loadFailed")}
                     </strong>
 
                     <span>
-                        SupabaseのDatabase設定を確認してください。
+                        ${t("databaseCheck")}
                     </span>
 
                 </div>
@@ -611,11 +845,11 @@ async function loadTextures() {
             <div class="no-results">
 
                 <strong>
-                    エラーが発生しました
+                    ${t("unexpectedError")}
                 </strong>
 
                 <span>
-                    ブラウザのコンソールを確認してください。
+                    ${t("consoleCheck")}
                 </span>
 
             </div>
@@ -650,7 +884,7 @@ function renderTextures() {
             <div class="no-results">
 
                 <strong>
-                    公開中のテクスチャはありません
+                    ${t("noTextures")}
                 </strong>
 
             </div>
@@ -726,7 +960,7 @@ function renderTextures() {
                                 class="texture-edit-button"
                                 data-texture-id="${escapeHTML(texture.id)}"
                             >
-                                EDIT
+                                ${t("edit")}
                             </button>
 
                             <button
@@ -734,7 +968,7 @@ function renderTextures() {
                                 class="texture-delete-button"
                                 data-texture-id="${escapeHTML(texture.id)}"
                             >
-                                DELETE
+                                ${t("delete")}
                             </button>
 
                         </div>
@@ -768,8 +1002,8 @@ function renderTextures() {
                     <span class="texture-version">
                         Ver. ${escapeHTML(texture.version)}
                     </span>
-                    <span class="texture-download-count" aria-label="ダウンロード数">
-                        ${Number(downloadCounts[String(texture.id)] || 0).toLocaleString("ja-JP")} ダウンロード
+                    <span class="texture-download-count" aria-label="${t("download")}">
+                        ${Number(downloadCounts[String(texture.id)] || 0).toLocaleString(currentLanguage === "ja" ? "ja-JP" : "en-US")} ${t("downloadCount")}
                     </span>
 
 
@@ -777,7 +1011,7 @@ function renderTextures() {
                         class="download-button"
                         type="button"
                     >
-                        ダウンロード
+                        ${t("download")}
                     </button>
 
 
@@ -1634,7 +1868,7 @@ if (
                 ) {
 
                     loginMessage.textContent =
-                        "メールアドレスとパスワードを入力してください。";
+                        t("loginFieldsRequired");
 
                 }
 
@@ -1648,7 +1882,7 @@ if (
             ) {
 
                 loginMessage.textContent =
-                    "ログインしています...";
+                    t("loggingIn");
 
             }
 
@@ -1684,7 +1918,7 @@ if (
                     ) {
 
                         loginMessage.textContent =
-                            "ログインできませんでした。メールアドレス・パスワードを確認してください。";
+                            t("loginFailed");
 
                     }
 
@@ -1708,7 +1942,7 @@ if (
                     ) {
 
                         loginMessage.textContent =
-                            "ユーザー情報を取得できませんでした。";
+                            t("userFailed");
 
                     }
 
@@ -1733,7 +1967,7 @@ if (
                     ) {
 
                         loginMessage.textContent =
-                            "このアカウントはRain Textureの管理者ではありません。";
+                            t("notAdmin");
 
                     }
 
@@ -1756,7 +1990,7 @@ if (
                 ) {
 
                     loginMessage.textContent =
-                        "管理者としてログインしました！";
+                        t("loginSuccess");
 
                 }
 
@@ -1885,7 +2119,7 @@ if (
             if (!isAdmin) {
 
                 alert(
-                    "管理者のみ投稿できます。"
+                    t("adminOnlyPost")
                 );
 
                 return;
@@ -1913,7 +2147,7 @@ if (
             ) {
 
                 alert(
-                    "管理者としてログインしてください。"
+                    t("adminLoginRequired")
                 );
 
                 return;
@@ -1960,7 +2194,7 @@ if (
             ) {
 
                 alert(
-                    "投稿フォームの設定を確認してください。"
+                    t("postFormCheck")
                 );
 
                 return;
@@ -1983,7 +2217,7 @@ if (
             if (!name) {
 
                 alert(
-                    "テクスチャ名を入力してください。"
+                    t("nameRequired")
                 );
 
                 nameInput.focus();
@@ -1996,7 +2230,7 @@ if (
             if (!version) {
 
                 alert(
-                    "バージョンを入力してください。"
+                    t("versionRequired")
                 );
 
                 versionInput.focus();
@@ -2011,7 +2245,7 @@ if (
             ) {
 
                 alert(
-                    "プレビュー画像を選択してください。"
+                    t("imageRequired")
                 );
 
                 return;
@@ -2024,7 +2258,7 @@ if (
             ) {
 
                 alert(
-                    "テクスチャファイルを選択してください。"
+                    t("fileRequired")
                 );
 
                 return;
@@ -2261,7 +2495,7 @@ if (
 
 
                 alert(
-                    "テクスチャを投稿しました！"
+                    t("postSuccess")
                 );
 
             } catch (error) {
@@ -2296,7 +2530,7 @@ if (
 
                 alert(
                     error.message ||
-                    "テクスチャの投稿に失敗しました。"
+                    t("postFailed")
                 );
 
             } finally {
@@ -2533,7 +2767,7 @@ async function performDownload(
 
 
         button.textContent =
-            "準備中...";
+            t("preparing");
 
     }
 
@@ -2565,7 +2799,7 @@ async function performDownload(
         ) {
 
             button.textContent =
-                "もう一度ダウンロード";
+                t("downloadAgain");
 
         }
 
@@ -2579,7 +2813,7 @@ async function performDownload(
 
         alert(
             error.message ||
-            "ダウンロードに失敗しました。"
+            t("downloadFailed")
         );
 
 
@@ -3870,4 +4104,12 @@ document.addEventListener(
 
     }
 );
+
+if (languageToggle) {
+    languageToggle.addEventListener("click", function () {
+        setLanguage(currentLanguage === "ja" ? "en" : "ja");
+    });
+}
+
+applyTranslations();
 initializeApp();
