@@ -2071,14 +2071,28 @@ body {
 }
 
 .modal-close {
-    border-radius: 3px;
-    background: #1b242a;
-    color: #aeb8bd;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #365361;
+    border-radius: 4px;
+    background: #172831;
+    color: #a9c5d0;
+    font-size: 20px;
+    box-shadow: 0 0 12px rgba(142, 212, 242, 0.06);
 }
 
 .modal-close:hover {
-    background: #28333a;
-    color: #ffffff;
+    border-color: #8ed4f2;
+    background: #203944;
+    color: #d7f4ff;
+    box-shadow: 0 0 14px rgba(142, 212, 242, 0.18);
+}
+
+.modal-close:focus-visible,
+.texture-edit-button:focus-visible,
+.texture-delete-button:focus-visible {
+    outline: 2px solid #8ed4f2;
+    outline-offset: 3px;
 }
 
 .texture-detail-image {
@@ -2659,6 +2673,16 @@ footer p { line-height: 2; }
     transition: none;
 }
 
+html.modal-open,
+body.modal-open {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+}
+
+.modal-overlay {
+    overscroll-behavior: contain;
+}
+
 .logo-avatar {
     border-radius: 4px;
     box-shadow: none;
@@ -2681,21 +2705,33 @@ footer p { line-height: 2; }
 
 .texture-edit-button,
 .texture-delete-button {
-    border: 1px solid var(--rain-line);
-    background: transparent;
-    color: var(--rain-text);
+    min-height: 36px;
+    border: 1px solid #365361;
+    border-radius: 4px;
+    background: #172831;
+    color: #b7d2dc;
+    font-size: 10px;
+    letter-spacing: 1.2px;
 }
 
 .texture-edit-button:hover {
-    border-color: var(--rain-blue);
-    background: transparent;
-    color: var(--rain-blue);
+    border-color: #8ed4f2;
+    background: #203944;
+    color: #d7f4ff;
+    box-shadow: 0 0 12px rgba(142, 212, 242, 0.12);
+}
+
+.texture-delete-button {
+    border-color: #67414b;
+    background: #281a20;
+    color: #ff9baa;
 }
 
 .texture-delete-button:hover {
     border-color: #ff6078;
-    background: transparent;
-    color: #ff6078;
+    background: #3a2029;
+    color: #ffd8de;
+    box-shadow: 0 0 12px rgba(255, 96, 120, 0.12);
 }
 
 /* 操作ボタンはホバーで拡大し、押している間だけ縮める */

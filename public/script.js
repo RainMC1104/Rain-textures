@@ -403,6 +403,24 @@ function elementExists(element) {
 
 }
 
+function syncModalScrollLock() {
+    const modalIsOpen = Boolean(
+        document.querySelector(".modal-overlay.active")
+    );
+
+    document.documentElement.classList.toggle("modal-open", modalIsOpen);
+    document.body.classList.toggle("modal-open", modalIsOpen);
+}
+
+document.addEventListener("wheel", function (event) {
+    if (!document.documentElement.classList.contains("modal-open")) return;
+
+    const target = event.target;
+    if (!(target instanceof Element) || !target.closest(".modal-card")) {
+        event.preventDefault();
+    }
+}, { passive: false });
+
 
 
 function escapeHTML(text) {
@@ -1240,8 +1258,7 @@ function openTextureDetails(
         );
 
 
-        document.body.style.overflow =
-            "hidden";
+        syncModalScrollLock();
 
     }
 
@@ -1262,8 +1279,7 @@ function closeTextureDetails() {
     }
 
 
-    document.body.style.overflow =
-        "";
+    syncModalScrollLock();
 
 }
 
@@ -1319,8 +1335,7 @@ function openTermsModal() {
         );
 
 
-        document.body.style.overflow =
-            "hidden";
+        syncModalScrollLock();
 
     }
 
@@ -1341,8 +1356,7 @@ function closeTermsModalFunction() {
     }
 
 
-    document.body.style.overflow =
-        "";
+    syncModalScrollLock();
 
 }
 
@@ -1410,8 +1424,7 @@ function openPrivacyModal() {
         );
 
 
-        document.body.style.overflow =
-            "hidden";
+        syncModalScrollLock();
 
     }
 
@@ -1432,8 +1445,7 @@ function closePrivacyModalFunction() {
     }
 
 
-    document.body.style.overflow =
-        "";
+    syncModalScrollLock();
 
 }
 
@@ -1767,8 +1779,7 @@ function openLoginModal() {
     );
 
 
-    document.body.style.overflow =
-        "hidden";
+    syncModalScrollLock();
 
 
     if (
@@ -1796,8 +1807,7 @@ function closeLoginModalFunction() {
     }
 
 
-    document.body.style.overflow =
-        "";
+    syncModalScrollLock();
 
 }
 
@@ -3164,8 +3174,7 @@ function openEditModal(
     );
 
 
-    document.body.style.overflow =
-        "hidden";
+    syncModalScrollLock();
 
 }
 
@@ -3189,8 +3198,7 @@ function closeEditModal() {
     }
 
 
-    document.body.style.overflow =
-        "";
+    syncModalScrollLock();
 
 }
 
