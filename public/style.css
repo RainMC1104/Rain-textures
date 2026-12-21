@@ -2814,7 +2814,22 @@ body.modal-open {
 
 @media (prefers-reduced-motion: reduce) {
     .texture-detail-modal.active .texture-detail-box {
-        animation: none;
+        animation-name: texture-detail-enter-reduced;
+        animation-duration: 180ms !important;
+        animation-iteration-count: 1 !important;
+        animation-timing-function: ease-out;
+    }
+}
+
+@keyframes texture-detail-enter-reduced {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
